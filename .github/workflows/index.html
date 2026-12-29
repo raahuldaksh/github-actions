@@ -5,12 +5,252 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6fb">
     <title>Sign in | Orbit</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #20243a;
+        background: #f5f6fb;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(ellipse at 12% 12%, rgba(147, 132, 255, 0.13), transparent 34rem),
+          radial-gradient(ellipse at 90% 86%, rgba(70, 194, 179, 0.11), transparent 32rem),
+          #f5f6fb;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .page {
+        display: grid;
+        min-height: 100vh;
+        place-content: center;
+        padding: 48px 20px 24px;
+      }
+
+      .login-card {
+        width: min(100%, 440px);
+        padding: 40px;
+        border: 1px solid rgba(226, 228, 239, 0.9);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 24px 70px rgba(40, 45, 80, 0.10);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #20243a;
+        font-size: 19px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        text-decoration: none;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        border-radius: 10px;
+        background: #6656e8;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 750;
+      }
+
+      .heading {
+        margin: 38px 0 28px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: #6656e8;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 1.5px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(28px, 7vw, 34px);
+        letter-spacing: -1.3px;
+        line-height: 1.15;
+      }
+
+      .intro {
+        margin: 10px 0 0;
+        color: #73778d;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      form {
+        display: grid;
+      }
+
+      form > label,
+      .password-label label {
+        margin-bottom: 8px;
+        color: #34384e;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      input[type="email"],
+      input[type="password"],
+      input[type="text"] {
+        width: 100%;
+        min-height: 48px;
+        padding: 0 14px;
+        border: 1px solid #dfe1eb;
+        border-radius: 9px;
+        outline: none;
+        background: #fff;
+        color: #20243a;
+        font-size: 14px;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      input::placeholder {
+        color: #a0a3b2;
+      }
+
+      input[type="email"]:focus,
+      input[type="password"]:focus,
+      input[type="text"]:focus {
+        border-color: #7669ec;
+        box-shadow: 0 0 0 3px rgba(102, 86, 232, 0.13);
+      }
+
+      .password-label {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .password-field {
+        position: relative;
+      }
+
+      .password-field input {
+        padding-right: 64px;
+      }
+
+      .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        padding: 5px;
+        transform: translateY(-50%);
+        border: 0;
+        background: transparent;
+        color: #6656e8;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .password-toggle:focus-visible,
+      .submit-button:focus-visible {
+        outline: 3px solid rgba(102, 86, 232, 0.3);
+        outline-offset: 3px;
+      }
+
+      .remember {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        width: fit-content;
+        margin: 18px 0 22px;
+        color: #62667b;
+        cursor: pointer;
+        font-size: 13px;
+      }
+
+      .remember input {
+        width: 15px;
+        height: 15px;
+        margin: 0;
+        accent-color: #6656e8;
+      }
+
+      .submit-button {
+        min-height: 48px;
+        border: 0;
+        border-radius: 9px;
+        background: #6656e8;
+        box-shadow: 0 7px 16px rgba(102, 86, 232, 0.2);
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition: background 150ms ease, transform 150ms ease;
+      }
+
+      .submit-button:hover {
+        transform: translateY(-1px);
+        background: #5848d5;
+      }
+
+      .demo-note {
+        margin: 18px 0 0;
+        padding-top: 16px;
+        border-top: 1px solid #ececf2;
+        color: #85899a;
+        font-size: 11px;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .page-footer {
+        margin: 20px 0 0;
+        color: #9296a6;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 480px) {
+        .page {
+          padding: 24px 16px;
+        }
+
+        .login-card {
+          padding: 30px 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
     <main class="page">
-      <section class="login-card" aria-labelledby="page-title">
+      <section class="login-card" id="login-view" aria-labelledby="page-title">
         <a class="brand" href="#" aria-label="Orbit home">
           <span class="brand-mark" aria-hidden="true">O</span>
           <span>Login page</span>
@@ -64,11 +304,60 @@
         </form>
 
         <p class="demo-note">
-          Demo only: any valid email and password with 6+ characters opens the blank page.
+          Demo only: any valid email and password with 6+ characters opens the home page.
           No details are checked, sent, or saved.
         </p>
       </section>
+      <section class="login-card" id="home-view" aria-labelledby="home-title" hidden>
+        <div class="heading">
+          <p class="eyebrow">GITHUB ACTIONS DEMO</p>
+          <h1 id="home-title">You’re signed in</h1>
+          <p class="intro">You have reached the demo home page.</p>
+        </div>
+        <form id="logout-form">
+          <button class="submit-button" type="submit">Logout</button>
+        </form>
+      </section>
       <p class="page-footer">A small demo project for testing GitHub Actions</p>
     </main>
+    <script>
+      const loginForm = document.querySelector("#login-form");
+      const passwordInput = document.querySelector("#password");
+      const passwordToggle = document.querySelector("#password-toggle");
+      const logoutForm = document.querySelector("#logout-form");
+      const loginView = document.querySelector("#login-view");
+      const homeView = document.querySelector("#home-view");
+
+      if (passwordToggle && passwordInput) {
+        passwordToggle.addEventListener("click", () => {
+          const isPasswordHidden = passwordInput.type === "password";
+          passwordInput.type = isPasswordHidden ? "text" : "password";
+          passwordToggle.textContent = isPasswordHidden ? "Hide" : "Show";
+          passwordToggle.setAttribute("aria-pressed", String(isPasswordHidden));
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (!loginForm.reportValidity()) {
+            return;
+          }
+
+          loginView.hidden = true;
+          homeView.hidden = false;
+          document.title = "Home | Orbit";
+        });
+      }
+
+      if (logoutForm) {
+        logoutForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          homeView.hidden = true;
+          loginView.hidden = false;
+          document.title = "Sign in | Orbit";
+        });
+      }
+    </script>
   </body>
 </html>
