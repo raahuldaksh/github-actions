@@ -18,6 +18,6 @@ jobs:
 
       - name: validate css file
         run: test -f style.css
-	
+
       - name: validate js code
         run: node --check script.js
