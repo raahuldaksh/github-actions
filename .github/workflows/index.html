@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6fb">
+    <title>Sign in | Orbit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="login-card" aria-labelledby="page-title">
+        <a class="brand" href="#" aria-label="Orbit home">
+          <span class="brand-mark" aria-hidden="true">O</span>
+          <span>Login page</span>
+        </a>
+
+        <div class="heading">
+          <p class="eyebrow">GITHUB ACTIONS DEMO</p>
+          <h1 id="page-title">Welcome back</h1>
+          <p class="intro">Sign in to continue to your workspace.</p>
+        </div>
+
+        <form id="login-form">
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <div class="password-label">
+            <label for="password">Password</label>
+          </div>
+          <div class="password-field">
+            <input
+              id="password"
+              name="password"
+              type="password"
+              placeholder="At least 6 characters"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            >
+            <button
+              class="password-toggle"
+              id="password-toggle"
+              type="button"
+              aria-controls="password"
+              aria-pressed="false"
+            >Show</button>
+          </div>
+
+          <label class="remember">
+            <input id="remember" name="remember" type="checkbox">
+            <span>Remember me</span>
+          </label>
+
+          <button class="submit-button" type="submit">Sign in</button>
+        </form>
+
+        <p class="demo-note">
+          Demo only: any valid email and password with 6+ characters opens the blank page.
+          No details are checked, sent, or saved.
+        </p>
+      </section>
+      <p class="page-footer">A small demo project for testing GitHub Actions</p>
+    </main>
+  </body>
+</html>
