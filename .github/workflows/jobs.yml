@@ -1,0 +1,45 @@
+name: validate files
+on: workflow_dispatch
+jobs:
+  validate-html:
+    runs-on: Ubuntu-latest
+    
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+
+      - name: validate html file
+        run: test -f index.html
+
+  validate-js:
+    needs: validate-html
+    runs-on: Ubuntu-latest
+    
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+     
+      - name: validate js file
+        run: test -f script.js
+ 
+  validate-css:
+    needs: validate-js
+    runs-on: Ubuntu-latest
+    
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+
+      - name: validate css file
+        run: test -f style.css
+
+  validate-node-js:
+    needs: validate-css
+    runs-on: Ubuntu-latest
+    
+    steps:
+      - name: get-repo-code
+        uses: actions/checkout@v7
+
+      - name: validate js code
+        run: node --check script.js
