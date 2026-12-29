@@ -11,6 +11,6 @@ jobs:
         run: echo "Hello from github action"
       - name: bye Github Actions
         run: echo "bye from github action"  
-      - name: fail Jobs intentionally
-        run: exit 1  
+      - name: pass Jobs intentionally
+        run: exit 0  
         
