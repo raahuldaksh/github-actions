@@ -12,3 +12,12 @@ jobs:
 
       - name: validate html file
         run: test -f index.html
+     
+      - name: validate js file
+        run: test -f script.js
+
+      - name: validate css file
+        run: test -f style.css
+	
+      - name: validate js code
+        run: node --check script.js
